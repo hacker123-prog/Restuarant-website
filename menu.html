@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Menu | Gusto Italiano</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <h1><span class="logo-text">Gusto</span> Italiano</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="menu.html" class="active">Menu</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="reservations.html">Reservations</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-btns">
+                <button class="btn btn-primary" onclick="window.location.href='reservations.html'">Book a Table</button>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero hero-short">
+        <img src="images/menu-hero.jpg" alt="Delicious Italian Food Menu" class="hero-image">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h2>Our Menu</h2>
+            <p>Traditional Italian dishes made with passion</p>
+            <button class="btn btn-primary" onclick="scrollToMenu()">View Full Menu</button>
+        </div>
+    </section>
+
+    <section class="menu-section">
+        <div class="container">
+            <h2 class="section-title">Our Menu</h2>
+            
+            <!-- Appetizers -->
+            <div class="menu-category">
+                <h3>Appetizers</h3>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Bruschetta Classica</h4>
+                        <p>Toasted bread topped with tomatoes, garlic, fresh basil & extra virgin olive oil</p>
+                    </div>
+                    <div class="item-price">$12.99</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Calamari Fritti</h4>
+                        <p>Crispy fried squid served with lemon aioli and marinara sauce</p>
+                    </div>
+                    <div class="item-price">$16.99</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Caprese Salad</h4>
+                        <p>Fresh mozzarella, tomatoes, basil, with balsamic reduction</p>
+                    </div>
+                    <div class="item-price">$14.99</div>
+                </div>
+            </div>
+            
+            <!-- Pasta -->
+            <div class="menu-category">
+                <h3>Pasta</h3>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Spaghetti Carbonara</h4>
+                        <p>Traditional Roman pasta with eggs, cheese, pancetta, and black pepper</p>
+                    </div>
+                    <div class="item-price">$22.99</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Lasagna Bolognese</h4>
+                        <p>Layered pasta with meat sauce, béchamel, and Parmesan cheese</p>
+                    </div>
+                    <div class="item-price">$24.99</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Fettuccine Alfredo</h4>
+                        <p>Fresh fettuccine pasta with creamy Parmesan sauce</p>
+                    </div>
+                    <div class="item-price">$21.99</div>
+                </div>
+            </div>
+            
+            <!-- Pizzas -->
+            <div class="menu-category">
+                <h3>Wood-Fired Pizzas</h3>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Margherita</h4>
+                        <p>Tomato sauce, fresh mozzarella, basil, extra virgin olive oil</p>
+                    </div>
+                    <div class="item-price">$18.99</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Pepperoni</h4>
+                        <p>Tomato sauce, mozzarella, and spicy pepperoni</p>
+                    </div>
+                    <div class="item-price">$20.99</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Quattro Formaggi</h4>
+                        <p>Four cheese blend: mozzarella, gorgonzola, parmesan, and fontina</p>
+                    </div>
+                    <div class="item-price">$22.99</div>
+                </div>
+            </div>
+            
+            <!-- Desserts -->
+            <div class="menu-category">
+                <h3>Desserts</h3>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Tiramisu</h4>
+                        <p>Classic Italian dessert with espresso-soaked ladyfingers and mascarpone cream</p>
+                    </div>
+                    <div class="item-price">$9.99</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Panna Cotta</h4>
+                        <p>Vanilla cream pudding with berry compote</p>
+                    </div>
+                    <div class="item-price">$8.99</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Gelato</h4>
+                        <p>Homemade Italian ice cream (choose from daily flavors)</p>
+                    </div>
+                    <div class="item-price">$7.99</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <!-- Same footer as index.html -->
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

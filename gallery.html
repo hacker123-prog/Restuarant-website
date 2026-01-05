@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Gallery | Gusto Italiano</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .gallery-categories {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .category-btn {
+            padding: 8px 20px;
+            border: 2px solid #c0392b;
+            background: white;
+            color: #c0392b;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .category-btn:hover,
+        .category-btn.active {
+            background: #c0392b;
+            color: white;
+        }
+        
+        .gallery-section {
+            padding: 100px 0 50px;
+        }
+        
+        .gallery-description {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <h1><span class="logo-text">Gusto</span> Italiano</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="gallery.html" class="active">Gallery</a></li>
+                <li><a href="reservations.html">Reservations</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-btns">
+                <button class="btn btn-primary" onclick="window.location.href='reservations.html'">Book a Table</button>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Gallery Hero -->
+    <section class="hero hero-short">
+        <img src="images/gallery-hero.jpg" alt="Restaurant Gallery Photos" class="hero-image">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h2>Our Gallery</h2>
+            <p>A visual journey through our culinary world</p>
+            <button class="btn btn-primary" onclick="scrollToGallery()">View Photos</button>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section">
+        <div class="container">
+            <p class="gallery-description">
+                Welcome to our visual journey through the flavors, ambiance, and passion of Gusto Italiano. 
+                Explore our dishes, restaurant atmosphere, and the people who make every visit special.
+            </p>
+            
+            <!-- Gallery Categories -->
+            <div class="gallery-categories">
+                <button class="category-btn active" data-category="all">All Photos</button>
+                <button class="category-btn" data-category="food">Food & Dishes</button>
+                <button class="category-btn" data-category="restaurant">Restaurant</button>
+                <button class="category-btn" data-category="team">Our Team</button>
+                <button class="category-btn" data-category="events">Events</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="gallery-grid">
+                <!-- Food Category -->
+                <div class="gallery-item" data-category="food">
+                    <img src="images/gallery-food-1.jpg" alt="Pasta Dish">
+                    <div class="gallery-overlay">
+                        <h3>Handmade Pasta</h3>
+                        <p>Our signature truffle pasta</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="food">
+                    <img src="images/gallery-food-2.jpg" alt="Wood-Fired Pizza">
+                    <div class="gallery-overlay">
+                        <h3>Wood-Fired Pizza</h3>
+                        <p>Fresh from our oven</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="food">
+                    <img src="images/gallery-food-3.jpg" alt="Desserts">
+                    <div class="gallery-overlay">
+                        <h3>Homemade Tiramisu</h3>
+                        <p>Classic Italian dessert</p>
+                    </div>
+                </div>
+                
+                <!-- Restaurant Category -->
+                <div class="gallery-item" data-category="restaurant">
+                    <img src="images/gallery-restaurant-1.jpg" alt="Dining Area">
+                    <div class="gallery-overlay">
+                        <h3>Main Dining Room</h3>
+                        <p>Elegant and cozy atmosphere</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="restaurant">
+                    <img src="images/gallery-restaurant-2.jpg" alt="Wine Cellar">
+                    <div class="gallery-overlay">
+                        <h3>Wine Cellar</h3>
+                        <p>Extensive Italian wine selection</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="restaurant">
+                    <img src="images/gallery-restaurant-3.jpg" alt="Outdoor Seating">
+                    <div class="gallery-overlay">
+                        <h3>Patio Dining</h3>
+                        <p>Al fresco dining experience</p>
+                    </div>
+                </div>
+                
+                <!-- Team Category -->
+                <div class="gallery-item" data-category="team">
+                    <img src="images/gallery-team-1.jpg" alt="Chefs at Work">
+                    <div class="gallery-overlay">
+                        <h3>Our Chefs</h3>
+                        <p>Passion in every dish</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="team">
+                    <img src="images/gallery-team-2.jpg" alt="Service Team">
+                    <div class="gallery-overlay">
+                        <h3>Service Team</h3>
+                        <p>Dedicated to excellence</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="team">
+                    <img src="images/gallery-team-3.jpg" alt="Wine Tasting">
+                    <div class="gallery-overlay">
+                        <h3>Wine Tasting</h3>
+                        <p>Monthly wine events</p>
+                    </div>
+                </div>
+                
+                <!-- Events Category -->
+                <div class="gallery-item" data-category="events">
+                    <img src="images/gallery-events-1.jpg" alt="Private Event">
+                    <div class="gallery-overlay">
+                        <h3>Private Dining</h3>
+                        <p>Special celebrations</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="events">
+                    <img src="images/gallery-events-2.jpg" alt="Cooking Class">
+                    <div class="gallery-overlay">
+                        <h3>Cooking Classes</h3>
+                        <p>Learn from our chefs</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="events">
+                    <img src="images/gallery-events-3.jpg" alt="Live Music">
+                    <div class="gallery-overlay">
+                        <h3>Live Music Nights</h3>
+                        <p>Weekly entertainment</p>
+                    </div>
+                </div>
+                
+                <!-- Additional Images -->
+                <div class="gallery-item" data-category="food">
+                    <img src="images/gallery-food-4.jpg" alt="Antipasti">
+                    <div class="gallery-overlay">
+                        <h3>Antipasti Platter</h3>
+                        <p>Traditional starters</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="food">
+                    <img src="images/gallery-food-5.jpg" alt="Seafood">
+                    <div class="gallery-overlay">
+                        <h3>Seafood Special</h3>
+                        <p>Fresh daily catch</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="restaurant">
+                    <img src="images/gallery-restaurant-4.jpg" alt="Bar Area">
+                    <div class="gallery-overlay">
+                        <h3>Cocktail Bar</h3>
+                        <p>Handcrafted drinks</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Section -->
+            <div class="video-section" style="margin-top: 4rem; text-align: center;">
+                <h2 class="section-title">Behind the Scenes</h2>
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px;">
+                        <iframe 
+                            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" 
+                            src="https://www.youtube.com/embed/example" 
+                            title="Behind the Scenes at Gusto Italiano" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p style="margin-top: 1rem; color: #666; font-style: italic;">
+                        Take a look behind the scenes at how our dishes are prepared with passion and precision.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Instagram Feed -->
+            <div class="instagram-section" style="margin-top: 4rem; text-align: center;">
+                <h2 class="section-title">Follow Us on Instagram</h2>
+                <p style="margin-bottom: 2rem; color: #666;">@gustoitaliano_nyc</p>
+                <div class="instagram-feed" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;">
+                    <div class="insta-post" style="background: #f5f5f5; height: 150px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #666;">
+                        <i class="fab fa-instagram" style="font-size: 2rem;"></i>
+                    </div>
+                    <div class="insta-post" style="background: #f5f5f5; height: 150px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #666;">
+                        <i class="fab fa-instagram" style="font-size: 2rem;"></i>
+                    </div>
+                    <div class="insta-post" style="background: #f5f5f5; height: 150px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #666;">
+                        <i class="fab fa-instagram" style="font-size: 2rem;"></i>
+                    </div>
+                    <div class="insta-post" style="background: #f5f5f5; height: 150px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #666;">
+                        <i class="fab fa-instagram" style="font-size: 2rem;"></i>
+                    </div>
+                    <div class="insta-post" style="background: #f5f5f5; height: 150px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #666;">
+                        <i class="fab fa-instagram" style="font-size: 2rem;"></i>
+                    </div>
+                    <div class="insta-post" style="background: #f5f5f5; height: 150px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #666;">
+                        <i class="fab fa-instagram" style="font-size: 2rem;"></i>
+                    </div>
+                </div>
+                <a href="https://instagram.com" target="_blank" class="btn btn-primary" style="margin-top: 2rem;">
+                    <i class="fab fa-instagram"></i> Follow Us
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Modal -->
+    <div class="modal" id="galleryModal">
+        <span class="modal-close">&times;</span>
+        <img class="modal-content" id="modalImage">
+        <div id="modalCaption" style="color: white; text-align: center; padding: 1rem; font-size: 1.1rem;"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Gusto Italiano</h3>
+                    <p>Authentic Italian cuisine since 1995. Family recipes passed down for generations.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Italian Street, NYC</li>
+                        <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@gustoitaliano.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sun: 11AM - 11PM</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe for updates and special offers</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your Email" required>
+                        <button type="submit" class="btn btn-small">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="currentYear"></span> Gusto Italiano. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Gallery Filter Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Update active button
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const category = this.getAttribute('data-category');
+                    
+                    // Filter gallery items
+                    galleryItems.forEach(item => {
+                        if (category === 'all' || item.getAttribute('data-category') === category) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Enhanced modal functionality for gallery
+            const modal = document.getElementById('galleryModal');
+            const modalImg = document.getElementById('modalImage');
+            const modalCaption = document.getElementById('modalCaption');
+            const closeModal = document.querySelector('.modal-close');
+            
+            galleryItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const imgSrc = this.querySelector('img').src;
+                    const title = this.querySelector('h3').textContent;
+                    const desc = this.querySelector('p').textContent;
+                    
+                    modalImg.src = imgSrc;
+                    modalCaption.innerHTML = `<h3>${title}</h3><p>${desc}</p>`;
+                    modal.style.display = 'flex';
+                });
+            });
+            
+            closeModal.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+            
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+            
+            // Keyboard navigation for modal
+            document.addEventListener('keydown', (e) => {
+                if (modal.style.display === 'flex') {
+                    if (e.key === 'Escape') {
+                        modal.style.display = 'none';
+                    } else if (e.key === 'ArrowRight') {
+                        // Next image functionality could be added here
+                    } else if (e.key === 'ArrowLeft') {
+                        // Previous image functionality could be added here
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
